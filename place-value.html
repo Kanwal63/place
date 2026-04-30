@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaheen Public School - Magic Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #ffd700;
+            --blue: #00d2ff;
+            --whatsapp: #25D366;
+        }
+
+        body { 
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            background-attachment: fixed;
+            color: white; 
+            font-family: 'Comic Sans MS', cursive, sans-serif; 
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Branding Header */
+        .school-header {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .school-name {
+            font-size: clamp(16px, 5vw, 32px);
+            color: var(--gold);
+            margin: 0;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .whatsapp-link {
+            display: inline-block;
+            margin-top: 5px;
+            color: var(--whatsapp);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Forced 1-Line Layout */
+        .magic-world { 
+            display: flex; 
+            flex-direction: row; 
+            justify-content: center;
+            align-items: flex-start;
+            gap: 12px; 
+            margin-top: 25px; 
+            padding: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .room {
+            flex: 1;
+            max-width: 160px;
+            min-height: 220px;
+            border-radius: 20px;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 15px 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .room-title { font-weight: 900; font-size: clamp(10px, 3vw, 18px); margin-bottom: 5px; }
+        .room-value { font-size: clamp(20px, 6vw, 45px); font-weight: bold; color: var(--gold); min-height: 50px; margin-bottom: 15px; }
+
+        .ones { background: rgba(59, 130, 246, 0.7); } 
+        .tens { background: rgba(16, 185, 129, 0.7); } 
+        .hundreds { background: rgba(245, 158, 11, 0.7); } 
+
+        /* Adjusted Hero Circles for more space and lower position */
+        .hero {
+            width: clamp(45px, 11vw, 70px); 
+            height: clamp(45px, 11vw, 70px); 
+            background: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            color: #000; font-weight: bold; font-size: clamp(20px, 5.5vw, 32px);
+            border: 4px solid var(--gold);
+            box-shadow: 0 0 15px var(--gold);
+            margin-top: auto; /* Pushes the circle to the bottom of the card */
+            margin-bottom: 10px;
+            animation: bounce 0.8s infinite alternate;
+        }
+
+        @keyframes bounce { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+        /* Results Box - Responsive One Line */
+        .result-box {
+            background: rgba(0,0,0,0.85);
+            margin: 25px auto;
+            padding: 18px;
+            width: 92%;
+            max-width: 750px;
+            border-radius: 18px;
+            border: 3px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .total-words { 
+            font-size: clamp(18px, 5vw, 36px); 
+            color: #fff; 
+            text-transform: capitalize; 
+            text-align: left;
+            flex: 2;
+        }
+
+        .total-digits { 
+            font-size: clamp(35px, 9vw, 65px); 
+            color: var(--gold); 
+            font-weight: bold; 
+            text-align: right;
+            flex: 1;
+        }
+
+        .controls { margin-top: 15px; padding: 10px; }
+
+        select { padding: 10px; font-size: 18px; border-radius: 8px; width: 130px; border: 2px solid var(--gold); }
+
+        .btn-move {
+            padding: 12px 25px; font-size: 18px; background: var(--gold); 
+            border: none; border-radius: 50px; cursor: pointer; font-weight: bold;
+            color: #0f172a; margin-top: 5px;
+            box-shadow: 0 4px 0 #b8860b;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="school-header">
+        <h1 class="school-name">SHAHEEN SCHOOL & COACHING CENTER</h1>
+        <a href="https://wa.me/923138682068" class="whatsapp-link">
+            <i class="fab fa-whatsapp"></i> +92 313 868 2068
+        </a>
+    </header>
+
+    <div class="controls">
+        <select id="numPicker" onchange="resetGame()">
+            <option value="1">1</option><option value="2">2</option>
+            <option value="3">3</option><option value="4">4</option>
+            <option value="5" selected>5</option><option value="6">6</option>
+            <option value="7">7</option><option value="8">8</option>
+            <option value="9">9</option>
+        </select>
+        <button class="btn-move" onclick="moveNext()">NEXT STEP! 🚀</button>
+    </div>
+
+    <div class="magic-world">
+        <div class="room hundreds">
+            <div class="room-title">HUNDREDS</div>
+            <div class="room-value" id="val-100"></div>
+            <div id="slot-100"></div>
+        </div>
+
+        <div class="room tens">
+            <div class="room-title">TENS</div>
+            <div class="room-value" id="val-10"></div>
+            <div id="slot-10"></div>
+        </div>
+
+        <div class="room ones">
+            <div class="room-title">ONES</div>
+            <div class="room-value" id="val-1">5</div>
+            <div id="slot-1">
+                <div class="hero">5</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="result-box">
+        <div class="total-words" id="totalWords">Five</div>
+        <div class="total-digits" id="totalDigits">5</div>
+    </div>
+
+    <script>
+        let stage = 1;
+
+        function numberToWords(n) {
+            const words = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+            const teens = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+            const tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+
+            if (n < 10) return words[n];
+            if (n < 20) return teens[n - 10];
+            
+            let h = Math.floor(n / 100);
+            let t = Math.floor((n % 100) / 10);
+            let o = n % 10;
+
+            let res = "";
+            if (h > 0) res += words[h] + " Hundred ";
+            if (t > 1) {
+                res += tens[t] + (o > 0 ? " " + words[o] : "");
+            } else if (t === 1) {
+                res += teens[o];
+            } else if (o > 0) {
+                res += words[o];
+            }
+            return res.trim();
+        }
+
+        function speakEnglish(text) {
+            window.speechSynthesis.cancel();
+            const msg = new SpeechSynthesisUtterance(text);
+            msg.rate = 0.8; msg.pitch = 1.2;
+            window.speechSynthesis.speak(msg);
+        }
+
+        function updateResult() {
+            const val = document.getElementById('numPicker').value;
+            let total = "";
+            if (stage === 1) total = val;
+            if (stage === 2) total = val + val;
+            if (stage === 3) total = val + val + val;
+            
+            const num = parseInt(total);
+            document.getElementById('totalDigits').innerText = total;
+            document.getElementById('totalWords').innerText = numberToWords(num);
+        }
+
+        function resetGame() {
+            const val = document.getElementById('numPicker').value;
+            document.getElementById('val-1').innerText = val;
+            document.getElementById('val-10').innerText = "";
+            document.getElementById('val-100').innerText = "";
+            document.getElementById('slot-1').innerHTML = `<div class="hero">${val}</div>`;
+            document.getElementById('slot-10').innerHTML = "";
+            document.getElementById('slot-100').innerHTML = "";
+            stage = 1;
+            updateResult();
+            speakEnglish("Start! Your number is " + val);
+        }
+
+        function moveNext() {
+            const val = document.getElementById('numPicker').value;
+            if (stage === 1) {
+                document.getElementById('val-10').innerText = val * 10;
+                document.getElementById('slot-10').innerHTML = `<div class="hero">${val}</div>`;
+                stage = 2;
+                speakEnglish("Tens Room! Now you have " + val + val);
+            } else if (stage === 2) {
+                document.getElementById('val-100').innerText = val * 100;
+                document.getElementById('slot-100').innerHTML = `<div class="hero">${val}</div>`;
+                stage = 3;
+                speakEnglish("Hundreds Room! Now you have " + val + val + val);
+            } else {
+                resetGame();
+            }
+            updateResult();
+        }
+
+        window.onload = () => {
+            updateResult();
+            setTimeout(() => speakEnglish("Welcome to Shaheen Public School!"), 500);
+        };
+    </script>
+</body>
+</html>
